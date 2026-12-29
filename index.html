@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yousra Al-Idrisi</title>
+<meta name="description" content="Yousra Al-Idrisi, AI/ML researcher with a background in pure and applied mathematics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+<style>
+:root{--bg:#0b0e24;--ink:#edebfa;--soft:#cecbf6;--violet:#3c3489;--gold:#fac775}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{background:var(--bg);text-align:center;padding:28px 20px 34px;overflow:hidden}
+.disk{position:relative;width:min(100%,540px);aspect-ratio:1;margin:0 auto 22px}
+.disk canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s}
+#tiling{animation:turn 260s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+#tree,#pulse{opacity:0}
+.proj #tree,.proj #pulse{opacity:1}
+.proj #tiling{opacity:0}
+nav{display:flex;justify-content:center;margin-top:20px}
+nav div{display:flex;gap:4px;padding:5px;border-radius:40px;background:var(--bg);border:1px solid #3c3489}
+nav a{display:grid;place-items:center;min-height:44px;padding:0 26px;border-radius:30px;text-decoration:none;font-weight:500;font-size:16px}
+nav a[aria-current]{background:var(--violet)}
+</style>
+<header class="stage" id="stage">
+  <div class="disk" aria-hidden="true">
+    <canvas id="tiling"></canvas><canvas id="tree"></canvas><canvas id="pulse"></canvas>
+  </div>
+  <h1>Yousra Al-Idrisi</h1>
+  <nav aria-label="Main"><div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+  </div></nav>
+</header>
+
+<style>
+main{max-width:1040px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,20px) clamp(48px,7vw,88px)}
+h1{font-size:clamp(34px,5.5vw,50px)}
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.about img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.about p{margin:0 0 16px;color:var(--soft);max-width:60ch}
+.about p a{color:var(--ink);text-decoration-color:#7f77dd}
+.about p a:hover{color:var(--gold)}
+.links{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:12px;font:500 18px "JetBrains Mono",ui-monospace,monospace;color:var(--ink)}
+.links a{display:grid;place-items:center;min-width:44px;min-height:44px;text-decoration:none}
+.links i{color:#7f77dd}
+.links b{font-size:28px;color:#afa9ec}
+.links a:hover b{color:var(--gold)}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:300px;margin:auto}}
+</style>
+<main id="p-about">
+  <div class="about">
+    <div>
+      <img src="profile.jpg" width="900" height="897" alt="Yousra Al-Idrisi standing beside a chalkboard of geometry">
+      <div class="links">
+        <span>CV</span>
+        <i aria-hidden="true">·</i>
+        <a href="https://www.linkedin.com/in/yousra-al-idrisi-14950a316/" aria-label="LinkedIn"><b class="fa-brands fa-linkedin" aria-hidden="true"></b></a>
+      </div>
+    </div>
+    <div>
+      <p>I am an artificial intelligence and machine learning (AI/ML) researcher with a background in pure and applied mathematics. I hold an M.A. in Mathematics from <a href="https://math.ucsc.edu/">UC Santa Cruz</a> and a B.A. in Mathematics from <a href="https://math.berkeley.edu/home">UC Berkeley</a>.</p>
+      <p>Previously, I worked as an AI/ML Scientist at the <a href="https://www.niwcpacific.navy.mil/">Naval Information Warfare Center (NIWC) Pacific</a>, where my research focused on image classification, computer vision, optimization, and the effects of regularization on model robustness.</p>
+      <p>My research interests lie at the intersection of mathematics and artificial intelligence, particularly in the application of geometric and topological methods to understanding neural networks, decision boundaries, and high-dimensional data. I am also interested in the mathematical connections between artificial and biological learning systems.</p>
+    </div>
+  </div>
+</main>
+
+<style>
+#list{display:grid;gap:clamp(18px,3vw,28px);margin:0}
+article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding-top:clamp(18px,3vw,28px);border-top:1px solid #3c3489}
+article h2{font-size:clamp(23px,3.2vw,30px)}
+article p{grid-column:1/-1;margin:0;max-width:66ch;color:var(--soft)}
+article span{align-self:start;margin-top:6px;font-size:15px;font-weight:500;padding:3px 14px;border-radius:20px;border:1px solid #534ab7;white-space:nowrap}
+article span.on{border-color:var(--gold);color:var(--gold)}
+@media(max-width:560px){article{grid-template-columns:minmax(0,1fr)}article span{justify-self:start;grid-row:1;margin:0}}
+</style>
+<main id="p-projects" hidden>
+  <div id="list">
+    <article><h2>Lipschitz norms and decision boundaries</h2><span class="on">In progress</span>
+      <p>A small Lipschitz constant limits how fast a classifier changes, but not how sharply its boundary bends. This project shows why, then measures it in trained neural networks.</p></article>
+    <article><h2>The shape of neural activity</h2><span class="on">In progress</span>
+      <p>Using topological data analysis on public recordings of neurons to ask what shape their activity takes.</p></article>
+    <article><h2>Geometry of Nonpositive Curvature and the Flat Subspace Theorem</h2><span>Master’s thesis, 2026</span>
+      <p>How solvable groups of isometries force flat Euclidean subspaces to appear in spaces of nonpositive curvature.</p></article>
+  </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hyperbolic geodesic from a to b in the unit disk: an arc meeting the edge at right angles
+const geo=(a,b)=>{const D=a[0]*b[1]-a[1]*b[0];if(Math.abs(D)<1e-9)return null;
+  const p=(1+a[0]*a[0]+a[1]*a[1])/2,q=(1+b[0]*b[0]+b[1]*b[1])/2,c=[(p*b[1]-q*a[1])/D,(q*a[0]-p*b[0])/D];
+  return{c,r2:c[0]*c[0]+c[1]*c[1]-1}};
+const add=(P,a,b)=>{const g=geo(a,b);P.moveTo(a[0],a[1]);if(!g||g.r2>400){P.lineTo(b[0],b[1]);return}
+  const s=Math.atan2(a[1]-g.c[1],a[0]-g.c[0]);let d=Math.atan2(b[1]-g.c[1],b[0]-g.c[0])-s;
+  while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;P.arc(g.c[0],g.c[1],Math.sqrt(g.r2),s,s+d,d<0)};
+
+// The {7,3} tiling: reflect a central heptagon across its sides, again and again
+const edges=new Path2D(),spokes=new Path2D();
+{const p=7,q=3,r=Math.sqrt(Math.cos(Math.PI/p+Math.PI/q)/Math.cos(Math.PI/p-Math.PI/q));
+ const key=o=>Math.round(o[0]*300)+','+Math.round(o[1]*300),seen=new Set([key([0,0])]);
+ const Q=[{o:[0,0],v:Array.from({length:p},(_,i)=>[r*Math.cos(TAU*i/p),r*Math.sin(TAU*i/p)])}];
+ for(let k=0;k<Q.length&&k<2200;k++){const t=Q[k];for(let i=0;i<p;i++){const a=t.v[i],b=t.v[(i+1)%p],g=geo(a,b);
+  add(edges,a,b);add(spokes,t.o,a);
+  const f=z=>{if(!g){const u=[b[0]-a[0],b[1]-a[1]],m=2*(z[0]*u[0]+z[1]*u[1])/(u[0]*u[0]+u[1]*u[1]);return[m*u[0]-z[0],m*u[1]-z[1]]}
+   const x=z[0]-g.c[0],y=z[1]-g.c[1],m=g.r2/(x*x+y*y);return[g.c[0]+x*m,g.c[1]+y*m]},o=f(t.o);
+  if(Math.hypot(o[0],o[1])>.99||seen.has(key(o)))continue;seen.add(key(o));Q.push({o,v:t.v.map(f)})}}}
+
+// The Cayley graph of the free group on two generators, with slightly uneven angles
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cj=a=>[a[0],-a[1]],sum=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const comp=(M,N)=>[sum(mul(M[0],N[0]),mul(M[1],cj(N[1]))),sum(mul(M[0],N[1]),mul(M[1],cj(N[0])))];
+const at=(M,s)=>{const n=sum([M[0][0]*s,M[0][1]*s],M[1]),d=sum(mul(cj(M[1]),[s,0]),cj(M[0])),m=d[0]*d[0]+d[1]*d[1],u=mul(n,cj(d));return[u[0]/m,u[1]/m]};
+const T=.72,k0=1/Math.sqrt(1-T*T),step=[[k0,0],[T*k0,0]],turn=f=>[[Math.cos(f/2),Math.sin(f/2)],[0,0]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,all=[];
+const grow=(M,n)=>{const a=at(M,0),b=at(M,T),e={M,k:[],w:1-a[0]*a[0]-a[1]*a[1],P:new Path2D()};all.push(e);add(e.P,a,b);
+  if(n){const N=comp(M,step);for(const j of[-1,0,1])e.k.push(grow(comp(N,turn(j*Math.PI/2+(rnd()-.5)*.35)),n-1))}return e};
+const roots=[0,1,2,3].map(i=>grow(turn(i*Math.PI/2+.4),5));
+
+let R=1;
+const prep=c=>{const d=Math.min(devicePixelRatio||1,2),w=$('stage').querySelector('.disk').clientWidth;c.width=c.height=w*d;R=w/2;
+  const x=c.getContext('2d');x.setTransform(d*R*.985,0,0,d*R*.985,d*R,d*R);return x};
+let px;
+const ring=x=>{x.strokeStyle='#534ab7';x.lineWidth=1.4/R;x.beginPath();x.arc(0,0,1,0,TAU);x.stroke()};
+const draw=()=>{
+  let x=prep($('tiling'));x.strokeStyle='#38346f';x.lineWidth=.7/R;x.stroke(spokes);x.strokeStyle='#afa9ec';x.lineWidth=1.3/R;x.stroke(edges);ring(x);
+  x=prep($('tree'));ring(x);x.strokeStyle='#afa9ec';x.lineCap='round';
+  for(const e of all){x.lineWidth=(.6+6*e.w*e.w)/R;x.stroke(e.P)}
+  x.fillStyle='#afa9ec';x.beginPath();x.arc(0,0,.06,0,TAU);x.fill();x.fillStyle='#fac775';x.beginPath();x.arc(0,0,.026,0,TAU);x.fill();
+  px=prep($('pulse'))};
+const pulses=Array.from({length:9},(_,i)=>({e:roots[i%4],s:-i*.3}));
+let on=false;
+const tick=()=>{if(!on)return;px.clearRect(-1.1,-1.1,2.2,2.2);px.fillStyle='#fac775';
+  for(const p of pulses){p.s+=.016;if(p.s>1){p.s=0;p.e=p.e.k.length?p.e.k[Math.random()*3|0]:roots[Math.random()*4|0]}
+    if(p.s<0)continue;const z=at(p.e.M,T*p.s);px.beginPath();px.arc(z[0],z[1],(1.5+4*(1-z[0]*z[0]-z[1]*z[1]))/R,0,TAU);px.fill()}
+  requestAnimationFrame(tick)};
+
+// Tabs follow the address: #about or #projects
+const go=()=>{const v=location.hash.slice(1),n=$('p-'+v)?v:'about';
+  for(const m of document.querySelectorAll('main'))m.hidden=m.id!=='p-'+n;
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  $('stage').classList.toggle('proj',n==='projects');
+  const was=on;on=n==='projects'&&!still;if(on&&!was)tick()};
+draw();go();addEventListener('hashchange',go);
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;draw()}});
+}
+</script>
+</body>
+</html>
