@@ -132,14 +132,19 @@ const comp=(M,N)=>[sum(mul(M[0],N[0]),mul(M[1],cj(N[1]))),sum(mul(M[0],N[1]),mul
 const at=(M,s)=>{const n=sum([M[0][0]*s,M[0][1]*s],M[1]),d=sum(mul(cj(M[1]),[s,0]),cj(M[0])),m=d[0]*d[0]+d[1]*d[1],u=mul(n,cj(d));return[u[0]/m,u[1]/m]};
 const T=.72,k0=1/Math.sqrt(1-T*T),step=[[k0,0],[T*k0,0]],turn=f=>[[Math.cos(f/2),Math.sin(f/2)],[0,0]];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,all=[];
-const grow=(M,n)=>{const a=at(M,0),b=at(M,T),e={M,k:[],w:1-a[0]*a[0]-a[1]*a[1],P:new Path2D()};all.push(e);add(e.P,a,b);
+let list=all;
+const grow=(M,n)=>{const a=at(M,0),b=at(M,T),e={M,k:[],w:1-a[0]*a[0]-a[1]*a[1],P:new Path2D()};list.push(e);add(e.P,a,b);
   if(n){const N=comp(M,step);for(const j of[-1,0,1])e.k.push(grow(comp(N,turn(j*Math.PI/2+(rnd()-.5)*.35)),n-1))}return e};
-let roots=[],home;
+let roots=[],home,far=[],home2,roots2=[];
 // Slide the whole tree by a hyperbolic isometry, so the cell body sits beside the card, or above it on a phone
 const plant=()=>{const W=innerWidth,H=innerHeight,r=Math.hypot(W,H)/2,wide=W>=900;
   const s=wide?(W+860)/4/r:(H/2-72)/r,k=1/Math.sqrt(1-s*s);
   home=comp(turn(wide?Math.PI:-Math.PI/2),[[k,0],[s*k,0]]);all.length=0;seed=7;
-  roots=[0,1,2,3].map(i=>grow(comp(home,turn(i*Math.PI/2+.5)),6))};
+  list=all;roots=[0,1,2,3].map(i=>grow(comp(home,turn(i*Math.PI/2+.5)),6));
+  // A second, fainter neuron fills the other side
+  const x=wide?(W+860)/4/r:.12,y=wide?-H*.24/r:H*.32/r,s2=Math.hypot(x,y),k2=1/Math.sqrt(1-s2*s2);
+  home2=comp(turn(Math.atan2(y,x)),[[k2,0],[s2*k2,0]]);far.length=0;list=far;
+  roots2=[0,1,2,3].map(i=>grow(comp(home2,turn(i*Math.PI/2+.2)),6))};
 
 let R=1;
 const prep=c=>{const w=$('stage').clientWidth,d=Math.min(devicePixelRatio||1,2600/w);c.width=c.height=w*d;R=w/2;
@@ -149,14 +154,16 @@ const draw=()=>{
   const D=Math.ceil(Math.hypot(innerWidth,innerHeight)*1.02);$('stage').style.width=$('stage').style.height=D+'px';plant();
   let x=prep($('tiling'));x.strokeStyle='#262350';x.lineWidth=.7/R;x.stroke(spokes);x.strokeStyle='#7f77dd';x.lineWidth=1.3/R;x.stroke(edges);
   x=prep($('tree'));x.strokeStyle='#8f87dd';x.lineCap='round';
-  for(const e of all){x.lineWidth=(.6+7*e.w)/R;x.stroke(e.P)}
+  x.strokeStyle='#5f58b4';for(const e of far){x.lineWidth=(.5+5*e.w)/R;x.stroke(e.P)}
+  const h2=at(home2,0);x.fillStyle='#8a82da';x.beginPath();x.arc(h2[0],h2[1],14/R,0,TAU);x.fill();x.fillStyle='#fac775';x.beginPath();x.arc(h2[0],h2[1],5.5/R,0,TAU);x.fill();
+  x.strokeStyle='#8f87dd';for(const e of all){x.lineWidth=(.6+7*e.w)/R;x.stroke(e.P)}
   x.fillStyle='#afa9ec';const h=at(home,0);x.beginPath();x.arc(h[0],h[1],17/R,0,TAU);x.fill();x.fillStyle='#fac775';x.beginPath();x.arc(h[0],h[1],7/R,0,TAU);x.fill();
   px=prep($('pulse'))};
-const pulses=Array.from({length:9},(_,i)=>({e:null,s:-i*.35}));
+const pulses=Array.from({length:12},(_,i)=>({e:null,s:-i*.35,r:i%3===1}));
 let on=false;
 let last=0;
 const tick=(now=performance.now())=>{if(!on)return;const dt=Math.min(now-last,60)/1000;last=now;px.clearRect(-1.1,-1.1,2.2,2.2);px.fillStyle='#fac775';
-  for(const p of pulses){p.s+=dt*.7;if(!p.e&&p.s>=0||p.s>1){p.s=0;p.e=p.e&&p.e.k.length?p.e.k[Math.random()*3|0]:roots[Math.random()*4|0]}
+  for(const p of pulses){p.s+=dt*.7;if(!p.e&&p.s>=0||p.s>1){p.s=0;p.e=p.e&&p.e.k.length?p.e.k[Math.random()*3|0]:(p.r?roots2:roots)[Math.random()*4|0]}
     if(p.s<0)continue;const z=at(p.e.M,T*p.s);px.beginPath();px.arc(z[0],z[1],(1.5+5*(1-z[0]*z[0]-z[1]*z[1]))/R,0,TAU);px.fill()}
   requestAnimationFrame(tick)};
 
@@ -172,3 +179,4 @@ let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWid
 </script>
 </body>
 </html>
+
